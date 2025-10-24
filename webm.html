@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoNiche - Automotive Specialties</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e74c3c;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                       url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #c0392b;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            font-size: 2.5rem;
+        }
+
+        /* Niche Categories Grid */
+        .niche-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #e74c3c;
+        }
+
+        .category-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .sub-niche-list {
+            list-style: none;
+        }
+
+        .sub-niche-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #ecf0f1;
+            color: #7f8c8d;
+        }
+
+        .sub-niche-list li:before {
+            content: "▶";
+            color: #e74c3c;
+            margin-right: 10px;
+            font-size: 0.8rem;
+        }
+
+        /* Featured Section */
+        .featured-section {
+            background: #34495e;
+            color: white;
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .featured-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .featured-item i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #e74c3c;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .niche-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .category-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Color coding for categories */
+        .diy-repair { border-left-color: #e74c3c; }
+        .performance { border-left-color: #3498db; }
+        .content-creator { border-left-color: #9b59b6; }
+        .reviews { border-left-color: #2ecc71; }
+        .lifestyle { border-left-color: #f39c12; }
+        .emerging-tech { border-left-color: #1abc9c; }
+        .niche-audience { border-left-color: #d35400; }
+        .business { border-left-color: #7f8c8d; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">AutoNiche</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#featured">Featured</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Discover Your Automotive Niche</h1>
+            <p>Find your perfect path in the world of automotive content creation and business</p>
+            <a href="#categories" class="cta-button">Explore Niches</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" id="categories">
+        <h2 class="section-title">Automotive Niche Categories</h2>
+        
+        <div class="niche-categories">
+            <!-- DIY & Repair -->
+            <div class="category-card diy-repair">
+                <div class="category-icon">🛠️</div>
+                <h3>DIY & Repair</h3>
+                <p>For the Home Mechanic</p>
+                <ul class="sub-niche-list">
+                    <li>Basic Car Maintenance Tutorials</li>
+                    <li>Diagnostic & Trouble Code Help</li>
+                    <li>Project Car Builds</li>
+                    <li>Tool Reviews & Guides</li>
+                    <li>Motorcycle/Scooter Maintenance</li>
+                    <li>Detailing & Car Cleaning</li>
+                    <li>Wiring & Electrical How-Tos</li>
+                </ul>
+            </div>
+
+            <!-- Performance & Modding -->
+            <div class="category-card performance">
+                <div class="category-icon">🚗</div>
+                <h3>Performance & Modding</h3>
+                <p>For the Enthusiast</p>
+                <ul class="sub-niche-list">
+                    <li>JDM Culture</li>
+                    <li>Euro Tuning</li>
+                    <li>American Muscle & Drag Racing</li>
+                    <li>Off-Road & Overlanding</li>
+                    <li>Drifting Content</li>
+                    <li>Engine Swaps & Forced Induction</li>
+                    <li>Track Day & HPDE</li>
+                </ul>
+            </div>
+
+            <!-- Content & Entertainment -->
+            <div class="category-card content-creator">
+                <div class="category-icon">🎥</div>
+                <h3>Content & Entertainment</h3>
+                <p>For the Creator</p>
+                <ul class="sub-niche-list">
+                    <li>Car Photography & Videography</li>
+                    <li>Car Vlogging</li>
+                    <li>Supercar & Hypercar Spotting</li>
+                    <li>Car Documentary Mini-Films</li>
+                    <li>Unboxing & Installation Videos</li>
+                    <li>"Car Trek" / Challenges</li>
+                </ul>
+            </div>
+
+            <!-- Reviews & Comparisons -->
+            <div class="category-card reviews">
+                <div class="category-icon">💰</div>
+                <h3>Reviews & Buyer's Guides</h3>
+                <p>For the Practical Consumer</p>
+                <ul class="sub-niche-list">
+                    <li>New Car & Truck Reviews</li>
+                    <li>Used Car Buying Guides</li>
+                    <li>Tire & Wheel Reviews</li>
+                    <li>Best Mods for Specific Models</li>
+                    <li>Car Audio & Technology</li>
+                    <li>Product Comparison Videos</li>
+                </ul>
+            </div>
+
+            <!-- Lifestyle & Adventure -->
+            <div class="category-card lifestyle">
+                <div class="category-icon">🚙</div>
+                <h3>Lifestyle & Adventure</h3>
+                <p>For the Explorer</p>
+                <ul class="sub-niche-list">
+                    <li>Van Life & Camper Conversions</li>
+                    <li>Overlanding Adventures</li>
+                    <li>Classic Car Ownership & Patina</li>
+                    <li>Electric Vehicle Road Trips</li>
+                    <li>Car Camping & Sleep-Platform Builds</li>
+                </ul>
+            </div>
+
+            <!-- Emerging Technology -->
+            <div class="category-card emerging-tech">
+                <div class="category-icon">⚡</div>
+                <h3>Emerging & Technology</h3>
+                <p>For the Forward-Thinking</p>
+                <ul class="sub-niche-list">
+                    <li>EV News, Reviews, and Modding</li>
+                    <li>EV Charging Infrastructure</li>
+                    <li>Autonomous Vehicle Tech</li>
+                    <li>Car Hacking & Coding</li>
+                    <li>Hybrid Performance</li>
+                    <li>Sustainable Car Culture</li>
+                </ul>
+            </div>
+
+            <!-- Niche Audiences -->
+            <div class="category-card niche-audience">
+                <div class="category-icon">🎯</div>
+                <h3>Niche Audiences</h3>
+                <p>For Specific Communities</p>
+                <ul class="sub-niche-list">
+                    <li>First-Time Car Buyers</li>
+                    <li>For Parents</li>
+                    <li>Young Enthusiasts on a Budget</li>
+                    <li>Car Content for Women</li>
+                    <li>Vintage & Classic Car Investment</li>
+                </ul>
+            </div>
+
+            <!-- Business & E-Commerce -->
+            <div class="category-card business">
+                <div class="category-icon">🛒</div>
+                <h3>Business & E-Commerce</h3>
+                <p>For the Entrepreneur</p>
+                <ul class="sub-niche-list">
+                    <li>Automotive Niche Websites</li>
+                    <li>3D-Printed Car Parts</li>
+                    <li>Automotive App Development</li>
+                    <li>Custom Merchandise</li>
+                    <li>Mobile Detailing Services</li>
+                    <li>Specialist Mechanic Shops</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Featured Section -->
+    <section class="featured-section" id="featured">
+        <div class="featured-grid">
+            <div class="featured-item">
+                <div>🚀</div>
+                <h3>Start Today</h3>
+                <p>Begin your automotive journey with our expert guidance</p>
+            </div>
+            <div class="featured-item">
+                <div>💡</div>
+                <h3>Find Your Passion</h3>
+                <p>Discover the niche that matches your interests and skills</p>
+            </div>
+            <div class="featured-item">
+                <div>💰</div>
+                <h3>Monetize</h3>
+                <p>Learn how to turn your automotive passion into profit</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>&copy; 2024 AutoNiche. All rights reserved.</p>
+        <p>Your gateway to automotive niche success</p>
+    </footer>
+
+    <script>
+        // Simple smooth scroll functionality
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all category cards
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
